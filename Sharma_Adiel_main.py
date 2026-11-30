@@ -22,6 +22,8 @@ colour_index = 0
 
 PLAYER_TURN_LIMIT = 16
 
+CLICKED_KEYS = [False for i in range(16)]
+
 #Keys index
 PadKeys = []
 for i in range(4):
@@ -30,7 +32,7 @@ for i in range(4):
         PadKeys.append(keypad[i, j])
 
 #If a key is pressed
-
+'''
 def CheckClick():
 
     ClickedKey = 1000
@@ -42,6 +44,7 @@ def CheckClick():
             return ClickedKey
 
     return 
+'''
 
 #Finds which key is pressed:
 '''
@@ -180,7 +183,7 @@ def Main():
 
 '''
         
-        for keys in PadKeys:
+        for i, keys in enumerate(PadKeys):
 
             if(keys.is_pressed()):
 
@@ -194,7 +197,7 @@ def Main():
                     time.sleep(1)
                     ClearBoard()
 
-                if(Start == True):
+                if(Start == True and CLICKED_KEYS[i] != True):
                     if(IsPlayerOne == True):
                         print("Green")
                         IsPlayerOne = False
@@ -206,6 +209,8 @@ def Main():
                         IsPlayerOne = True
                         #Set Color to red
                         keys.color = RED
+
+                    CLICKED_KEYS[i] = True
                     time.sleep(1)
                     
              
