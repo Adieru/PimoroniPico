@@ -20,9 +20,8 @@ colours = [RED, GREEN, BLUE, YELLOW, PURPLE, WHITE]
 
 colour_index = 0
 
-PLAYER_TURN_LIMIT = 16
-
-CLICKED_KEYS = [False for i in range(16)]
+PlayerClick = [0 for i in range(16)] #If it is 0, then it hasnt been clicked, if 1 then player one and 2 then player 2
+Clicked_Keys = [False for i in range(16)]
 
 #Keys index
 PadKeys = []
@@ -189,7 +188,6 @@ def Main():
 
                 if(Start != True and StartGame()):
                     #Player
-                    #CheckRangeRan = False
                     Start = True
                     IsPlayerOne = True
                     #Board
@@ -197,20 +195,24 @@ def Main():
                     time.sleep(1)
                     ClearBoard()
 
-                if(Start == True and CLICKED_KEYS[i] != True):
+                elif(Start == True and Clicked_Keys[i] != True):
                     if(IsPlayerOne == True):
                         print("Green")
                         IsPlayerOne = False
+                        #Set status to player click
+                        PlayerClick[i] = 1
                         #Set Color to green
                         keys.color = GREEN
 
                     else:
                         print("Red")
                         IsPlayerOne = True
+                        #Set status in player click
+                        PlayerClick[i] = 2
                         #Set Color to red
                         keys.color = RED
 
-                    CLICKED_KEYS[i] = True
+                    Clicked_Keys[i] = True
                     time.sleep(1)
                     
              
