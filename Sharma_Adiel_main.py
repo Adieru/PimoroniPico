@@ -20,6 +20,8 @@ colours = [RED, GREEN, BLUE, YELLOW, PURPLE, WHITE]
 
 colour_index = 0
 
+PLAYER_TURN_LIMIT = 16
+
 #Keys index
 PadKeys = []
 for i in range(4):
@@ -28,15 +30,16 @@ for i in range(4):
         PadKeys.append(keypad[i, j])
 
 #If a key is pressed
+
 def CheckClick():
 
-    Clicked = 0
+    ClickedKey = 1000
 
     for i in range(len(PadKeys) - 1):
         if(PadKeys[i].is_pressed()):
-            Clicked = i
+            ClickedKey = i
 
-            return Clicked
+            return ClickedKey
 
     return 
 
@@ -61,12 +64,15 @@ def StartGame(): #Note only use it with the CheckClick function
     return False
 
 #Checks if the player has clicked in the correct slot
+'''
 Range = []
 for i in range(1, 13):
     if(i % 4 != 0):
         Range.append(i - 1)
+'''
 
 #Checks if pressed key is within the range
+'''
 def CheckRange():
     Clicked_Key = CheckClick()
 
@@ -75,8 +81,8 @@ def CheckRange():
        return True
 
     #print("Not Range")
-
     return False   
+'''
 
 #Set the board to 'X'
 def SetX(ColorOne, ColorTwo):
@@ -106,54 +112,104 @@ def SetX(ColorOne, ColorTwo):
 def ClearBoard():
     keypad.color = CLEAR
 
-#Set Color, for press
-def SetColor(IsPlayerOne):
-    if(IsPlayerOne):
-        IsPlayerOne = False
 
+#Win condition
+def WinCondition():
 
-
-
-    else:
-        IsPlayerOne = True
+    return
 
 def Main():
+    global colour_index
     GameLoop = True
     Start = False
-    PlayerOneStatus = False
+    IsPlayerOne = False
+    
 
     #The main loop for the game
     while True:
 
+        '''
+        for key in keypad.keys:
+            if key.is_pressed():
+
+                colour_index = (colour_index + 1) % 5
+                next_colour = colours[(colour_index + 1) % 7]
+                key.color = next_colour
+
+                for i in range(0, 4):
+                    if key.x + i < 4:
+                        light_key = keypad[(key.x + i), key.y]
+                        light_key.color = next_colour
+
+                    if key.x - i > -1:
+                        light_key = keypad[(key.x - i), key.y]
+                        light_key.color = next_colour
+
+                    if key.y + i < 4:
+                        light_key = keypad[key.x, (key.y+i)]
+                        light_key.color = next_colour
+
+                    if key.y + i > -1:
+                        light_key = keypad[key.x, (key.y-i)]
+                        light_key.color = next_colour
+
+                    time.sleep(0.1)
+
+                for i in range(0, 4):
+                    if key.x + i < 4:
+                        light_key = keypad[(key.x + i), key.y]
+                        light_key.color = CLEAR
+
+                    if key.x - i > -1:
+                        light_key = keypad[(key.x - i), key.y]
+                        light_key.color = CLEAR
+
+                    if key.y + i < 4:
+                        light_key = keypad[key.x, (key.y+i)]
+                        light_key.color = CLEAR
+
+                    if key.y + i > -1:
+                        light_key = keypad[key.x, (key.y-i)]
+                        light_key.color = CLEAR
+
+                    time.sleep(0.1)
+
+                print(light_key.x, light_key.y)
+
+        time.sleep(0.1)
+
+'''
         
-        for i in range(0,16):
+        for keys in PadKeys:
 
-                if(PadKeys[i].is_pressed()):
-                    if(Start == True and CheckRangeRan == True) : CheckRangeRan = False
+            if(keys.is_pressed()):
 
-                    if(Start != True and StartGame()):
-                        CheckRangeRan = False
-                        Start = True
-                        PlayerOneStatus = True
-                        SetX(PURPLE, GREEN)
-                        time.sleep(1)
-                        ClearBoard()
+                if(Start != True and StartGame()):
+                    #Player
+                    #CheckRangeRan = False
+                    Start = True
+                    IsPlayerOne = True
+                    #Board
+                    SetX(PURPLE, GREEN)
+                    time.sleep(1)
+                    ClearBoard()
 
-                    elif(CheckRangeRan == False and CheckRange() != True):
-                        CheckRangeRan = True
-                        Start = False
-                        SetX(YELLOW, RED)
-                        time.sleep(3)
-                        ClearBoard()
+                if(Start == True):
+                    if(IsPlayerOne == True):
+                        print("Green")
+                        IsPlayerOne = False
+                        #Set Color to green
+                        keys.color = GREEN
 
-
-                    elif(CheckRangeRan == False and CheckRange()):
-                        CheckRangeRan = True
-
-                        #Game Logic here
-                        SetColor(PlayerOneStatus)
-
-                               
+                    else:
+                        print("Red")
+                        IsPlayerOne = True
+                        #Set Color to red
+                        keys.color = RED
+                    time.sleep(1)
+                    
+             
+                         
 
 Main()
 
