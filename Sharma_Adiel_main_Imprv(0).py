@@ -14,6 +14,7 @@ GREEN = (0, 255, 0)
 BLUE = (0, 0, 255)
 YELLOW = (255, 255, 0)
 PURPLE = (128, 0, 128)
+PINK = (255, 192, 203)
 CLEAR = (0, 0, 0)
 
 colours = [RED, GREEN, BLUE, YELLOW, PURPLE, WHITE]
@@ -147,7 +148,6 @@ def CheckWin():
     return False
 
 def Main():
-    GameLoop = True
     Start = False
     IsPlayerOne = False
     
@@ -156,7 +156,6 @@ def Main():
     #The main loop for the game
     while True:
 
-        
         for i, keys in enumerate(PadKeys):
 
             if(keys.is_pressed()):
@@ -172,22 +171,19 @@ def Main():
 
                 elif(Start == True and Clicked_Keys[i] != True):
                     if(IsPlayerOne == True):
-                        print("Green")
                         IsPlayerOne = False
                         #Set status to player click
                         PlayerClick[i] = 1
                         #Set Color to green
-                        keys.color = GREEN
+                        keys.color = PURPLE
 
                     else:
-                        print("Red")
                         IsPlayerOne = True
                         #Set status in player click
                         PlayerClick[i] = 5
                         #Set Color to red
-                        keys.color = RED
-
-
+                        keys.color = PINK
+                   
                     Clicked_Keys[i] = True
                     time.sleep(0.8)
                     turns += 1

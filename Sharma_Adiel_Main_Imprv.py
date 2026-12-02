@@ -147,7 +147,6 @@ def CheckWin():
     return False
 
 def Main():
-    GameLoop = True
     Start = False
     IsPlayerOne = False
     
