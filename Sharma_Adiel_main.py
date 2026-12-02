@@ -118,7 +118,7 @@ def VertCheck():
 
     weights = [0, 0, 0, 0]
     
-    for i in range(0, 15, 4):
+    for i in range(0, 16, 4):
         print(f"Checked Col {i}")
 
         for j in range(4):
@@ -154,15 +154,35 @@ def HorizonCheck():
     return False
 
 def DiagCheck():
-    return
+
+    weights_right = 0
+    weights_left = 0
+
+    for i in range(0, 16, 5):
+
+        weights_left += PlayerClick[i]
+        print(f"Left weight: {weights_left}")
+
+    for i in range(3, 13, 3):
+        weights_right += PlayerClick[i]
+        print(f"Right weight: {weights_right}")
+
+     
+    if(weights_left == 4 or weights_left == 20):
+        return True
+    if(weights_right == 4 or weights_right == 20):
+        return True
+
+    return False
+
 
 #Win condition
 def CheckWin():
 
     if(HorizonCheck()):
         return True
-    #if(VertCheck()):
-        #return True
+    if(VertCheck()):
+        return True
     if(DiagCheck()):
         return True
 
