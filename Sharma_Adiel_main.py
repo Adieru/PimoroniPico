@@ -114,14 +114,61 @@ def SetX(ColorOne, ColorTwo):
 def ClearBoard():
     keypad.color = CLEAR
 
+def VertCheck():
 
-#Win condition
-def WinCondition():
+    weights = [0, 0, 0, 0]
+    
+    for i in range(0, 15, 4):
+        print(f"Checked Col {i}")
 
+        for j in range(4):
+
+            #print(Clicked_Keys[i + j], PlayerClick[i + j])
+
+            if(Clicked_Keys[i + j]):
+                weights[int(i/4)] += (PlayerClick[i + j])
+                #print("Row", i, "=" , weights[int(i/4)])
+
+        if(weights[int(i/4)] == 4 or weights[int(i/4)] == 20):
+            return True
+               
+
+    return False
+
+def HorizonCheck():
+
+    weights = [0, 0, 0, 0]
+
+    for i in range(4):
+        print(f"Checked Row {i}")
+
+        for j in range(4):
+            #print(PlayerClick[i + (j*4)])
+            if(Clicked_Keys[i + (j * 4)]):
+                weights[i] += PlayerClick[i + (j * 4)]
+                print("Col", i, "=", weights[i])
+        
+        if(weights[i] == 4 or weights[i] == 20):
+            return True
+
+    return False
+
+def DiagCheck():
     return
 
+#Win condition
+def CheckWin():
+
+    if(HorizonCheck()):
+        return True
+    #if(VertCheck()):
+        #return True
+    if(DiagCheck()):
+        return True
+
+    return False
+
 def Main():
-    global colour_index
     GameLoop = True
     Start = False
     IsPlayerOne = False
@@ -208,14 +255,20 @@ def Main():
                         print("Red")
                         IsPlayerOne = True
                         #Set status in player click
-                        PlayerClick[i] = 2
+                        PlayerClick[i] = 5
                         #Set Color to red
                         keys.color = RED
 
                     Clicked_Keys[i] = True
                     time.sleep(1)
                     
-             
+                if(CheckWin()):
+                    if(IsPlayerOne):
+                        print("P2 won")
+                    else:
+                        print("P1 won")
+
+                   
                          
 
 Main()
