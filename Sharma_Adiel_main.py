@@ -30,34 +30,6 @@ for i in range(4):
     for j in range(4):
 
         PadKeys.append(keypad[i, j])
-
-#If a key is pressed
-'''
-def CheckClick():
-
-    ClickedKey = 1000
-
-    for i in range(len(PadKeys) - 1):
-        if(PadKeys[i].is_pressed()):
-            ClickedKey = i
-
-            return ClickedKey
-
-    return 
-'''
-
-#Finds which key is pressed:
-'''
-def GetPressedKey():
-    keyIndex = 00
-
-    for key in PadKeys:
-        if(key.is_pressed()):
-            keyIndex = key
-
-            return keyIndex
-    return
-'''
    
 #Start function
 def StartGame(): #Note only use it with the CheckClick function
@@ -71,28 +43,6 @@ def EndGame(): #Checks if there is draw or not
     PlayerClick = [0 for i in range(16)]
     Clicked_Keys = [False for i in range(16)]
 
-
-
-#Checks if the player has clicked in the correct slot
-'''
-Range = []
-for i in range(1, 13):
-    if(i % 4 != 0):
-        Range.append(i - 1)
-'''
-
-#Checks if pressed key is within the range
-'''
-def CheckRange():
-    Clicked_Key = CheckClick()
-
-    if(Clicked_Key in Range):
-       #print("In Range")
-       return True
-
-    #print("Not Range")
-    return False   
-'''
 
 #Set the board to 'X'
 def SetX(ColorOne, ColorTwo):
@@ -206,57 +156,6 @@ def Main():
     #The main loop for the game
     while True:
 
-        '''
-        for key in keypad.keys:
-            if key.is_pressed():
-
-                colour_index = (colour_index + 1) % 5
-                next_colour = colours[(colour_index + 1) % 7]
-                key.color = next_colour
-
-                for i in range(0, 4):
-                    if key.x + i < 4:
-                        light_key = keypad[(key.x + i), key.y]
-                        light_key.color = next_colour
-
-                    if key.x - i > -1:
-                        light_key = keypad[(key.x - i), key.y]
-                        light_key.color = next_colour
-
-                    if key.y + i < 4:
-                        light_key = keypad[key.x, (key.y+i)]
-                        light_key.color = next_colour
-
-                    if key.y + i > -1:
-                        light_key = keypad[key.x, (key.y-i)]
-                        light_key.color = next_colour
-
-                    time.sleep(0.1)
-
-                for i in range(0, 4):
-                    if key.x + i < 4:
-                        light_key = keypad[(key.x + i), key.y]
-                        light_key.color = CLEAR
-
-                    if key.x - i > -1:
-                        light_key = keypad[(key.x - i), key.y]
-                        light_key.color = CLEAR
-
-                    if key.y + i < 4:
-                        light_key = keypad[key.x, (key.y+i)]
-                        light_key.color = CLEAR
-
-                    if key.y + i > -1:
-                        light_key = keypad[key.x, (key.y-i)]
-                        light_key.color = CLEAR
-
-                    time.sleep(0.1)
-
-                print(light_key.x, light_key.y)
-
-        time.sleep(0.1)
-
-'''
         
         for i, keys in enumerate(PadKeys):
 
