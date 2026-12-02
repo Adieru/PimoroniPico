@@ -17,6 +17,7 @@ PURPLE = (128, 0, 128)
 CLEAR = (0, 0, 0)
 
 colours = [RED, GREEN, BLUE, YELLOW, PURPLE, WHITE]
+MAX_TURNS = 16
 
 colour_index = 0
 
@@ -64,6 +65,13 @@ def StartGame(): #Note only use it with the CheckClick function
         return True
 
     return False
+
+def EndGame(): #Checks if there is draw or not
+    global PlayerClick, Clicked_Keys
+    PlayerClick = [0 for i in range(16)]
+    Clicked_Keys = [False for i in range(16)]
+
+
 
 #Checks if the player has clicked in the correct slot
 '''
@@ -119,7 +127,7 @@ def VertCheck():
     weights = [0, 0, 0, 0]
     
     for i in range(0, 16, 4):
-        print(f"Checked Col {i}")
+        #print(f"Checked Col {i}")
 
         for j in range(4):
 
@@ -140,13 +148,13 @@ def HorizonCheck():
     weights = [0, 0, 0, 0]
 
     for i in range(4):
-        print(f"Checked Row {i}")
+        #print(f"Checked Row {i}")
 
         for j in range(4):
             #print(PlayerClick[i + (j*4)])
             if(Clicked_Keys[i + (j * 4)]):
                 weights[i] += PlayerClick[i + (j * 4)]
-                print("Col", i, "=", weights[i])
+                #print("Col", i, "=", weights[i])
         
         if(weights[i] == 4 or weights[i] == 20):
             return True
@@ -161,11 +169,11 @@ def DiagCheck():
     for i in range(0, 16, 5):
 
         weights_left += PlayerClick[i]
-        print(f"Left weight: {weights_left}")
+        #print(f"Left weight: {weights_left}")
 
     for i in range(3, 13, 3):
         weights_right += PlayerClick[i]
-        print(f"Right weight: {weights_right}")
+        #print(f"Right weight: {weights_right}")
 
      
     if(weights_left == 4 or weights_left == 20):
@@ -193,6 +201,7 @@ def Main():
     Start = False
     IsPlayerOne = False
     
+    turns = 0
 
     #The main loop for the game
     while True:
@@ -279,16 +288,87 @@ def Main():
                         #Set Color to red
                         keys.color = RED
 
+
                     Clicked_Keys[i] = True
-                    time.sleep(1)
-                    
+                    time.sleep(0.8)
+                    turns += 1
+                                       
                 if(CheckWin()):
                     if(IsPlayerOne):
-                        print("P2 won")
-                    else:
-                        print("P1 won")
+                        SetX(RED, BLUE)
+                        time.sleep(0.5)
+                        ClearBoard()
+                        time.sleep(0.5)
+                        SetX(RED, BLUE)
+                        time.sleep(0.5)
+                        ClearBoard()
+                        time.sleep(0.5)
+                        SetX(RED, BLUE)
+                        time.sleep(0.5)
+                        ClearBoard()
+                        time.sleep(0.5)
+                        SetX(RED, BLUE)
+                        time.sleep(0.5)
+                        ClearBoard()
+                        time.sleep(0.5)
+                        SetX(RED, BLUE)
+                        time.sleep(0.5)
+                        ClearBoard()
+                        time.sleep(0.5)
 
-                   
+                    else:
+                        SetX(GREEN, BLUE)
+                        time.sleep(0.5)
+                        ClearBoard()
+                        time.sleep(0.5)
+                        SetX(GREEN, BLUE)
+                        time.sleep(0.5)
+                        ClearBoard()
+                        time.sleep(0.5)
+                        SetX(GREEN, BLUE)
+                        time.sleep(0.5)
+                        ClearBoard()
+                        time.sleep(0.5)
+                        SetX(GREEN, BLUE)
+                        time.sleep(0.5)
+                        ClearBoard()
+                        time.sleep(0.5)
+                        SetX(GREEN, BLUE)
+                        time.sleep(0.5)
+                        ClearBoard()
+                        time.sleep(0.5)
+                    Start = False
+                    EndGame()
+
+
+                #Draw Condition
+                if(turns == MAX_TURNS):
+
+                    SetX(RED, GREEN)
+                    time.sleep(0.5)
+                    ClearBoard()
+                    time.sleep(0.5)
+                    SetX(GREEN, RED)
+                    time.sleep(0.5)
+                    ClearBoard()
+                    time.sleep(0.5)
+                    SetX(RED, GREEN)
+                    time.sleep(0.5)
+                    ClearBoard()
+                    time.sleep(0.5)
+                    SetX(GREEN, RED)
+                    time.sleep(0.5)
+                    ClearBoard()
+                    time.sleep(0.5)
+                    SetX(RED, GREEN)
+                    time.sleep(0.5)
+                    ClearBoard()
+                    time.sleep(0.5)
+
+                    EndGame()
+                    turns = 0
+                    Start = False
+             
                          
 
 Main()
