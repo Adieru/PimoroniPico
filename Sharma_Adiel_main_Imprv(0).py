@@ -39,7 +39,7 @@ def StartGame(): #Note only use it with the CheckClick function
 
     return False
 
-def EndGame(): #Checks if there is draw or not
+def EndGame(): #Resets the board
     global PlayerClick, Clicked_Keys
     PlayerClick = [0 for i in range(16)]
     Clicked_Keys = [False for i in range(16)]
@@ -147,6 +147,28 @@ def CheckWin():
 
     return False
 
+def EndAnimation(Color1, Color2):
+        SetX(Color1, Color2)
+        time.sleep(0.5)
+        ClearBoard()
+        time.sleep(0.5)
+        SetX(Color1, Color2)
+        time.sleep(0.5)
+        ClearBoard()
+        time.sleep(0.5)
+        SetX(Color1, Color2)
+        time.sleep(0.5)
+        ClearBoard()
+        time.sleep(0.5)
+        SetX(Color1, Color2)
+        time.sleep(0.5)
+        ClearBoard()
+        time.sleep(0.5)
+        SetX(Color1, Color2)
+        time.sleep(0.5)
+        ClearBoard()
+        time.sleep(0.5)
+
 def Main():
     Start = False
     IsPlayerOne = False
@@ -175,14 +197,14 @@ def Main():
                         #Set status to player click
                         PlayerClick[i] = 1
                         #Set Color to green
-                        keys.color = PURPLE
+                        keys.color = GREEN
 
                     else:
                         IsPlayerOne = True
                         #Set status in player click
                         PlayerClick[i] = 5
                         #Set Color to red
-                        keys.color = PINK
+                        keys.color = RED
                    
                     Clicked_Keys[i] = True
                     time.sleep(0.8)
@@ -190,48 +212,10 @@ def Main():
                                        
                 if(CheckWin()):
                     if(IsPlayerOne):
-                        SetX(RED, BLUE)
-                        time.sleep(0.5)
-                        ClearBoard()
-                        time.sleep(0.5)
-                        SetX(RED, BLUE)
-                        time.sleep(0.5)
-                        ClearBoard()
-                        time.sleep(0.5)
-                        SetX(RED, BLUE)
-                        time.sleep(0.5)
-                        ClearBoard()
-                        time.sleep(0.5)
-                        SetX(RED, BLUE)
-                        time.sleep(0.5)
-                        ClearBoard()
-                        time.sleep(0.5)
-                        SetX(RED, BLUE)
-                        time.sleep(0.5)
-                        ClearBoard()
-                        time.sleep(0.5)
+                        EndAnimation(RED, BLUE)
 
                     else:
-                        SetX(GREEN, BLUE)
-                        time.sleep(0.5)
-                        ClearBoard()
-                        time.sleep(0.5)
-                        SetX(GREEN, BLUE)
-                        time.sleep(0.5)
-                        ClearBoard()
-                        time.sleep(0.5)
-                        SetX(GREEN, BLUE)
-                        time.sleep(0.5)
-                        ClearBoard()
-                        time.sleep(0.5)
-                        SetX(GREEN, BLUE)
-                        time.sleep(0.5)
-                        ClearBoard()
-                        time.sleep(0.5)
-                        SetX(GREEN, BLUE)
-                        time.sleep(0.5)
-                        ClearBoard()
-                        time.sleep(0.5)
+                        EndAnimation(GREEN, BLUE)
                     Start = False
                     EndGame()
 
@@ -239,26 +223,8 @@ def Main():
                 #Draw Condition
                 if(turns == MAX_TURNS):
 
-                    SetX(RED, GREEN)
-                    time.sleep(0.5)
-                    ClearBoard()
-                    time.sleep(0.5)
-                    SetX(GREEN, RED)
-                    time.sleep(0.5)
-                    ClearBoard()
-                    time.sleep(0.5)
-                    SetX(RED, GREEN)
-                    time.sleep(0.5)
-                    ClearBoard()
-                    time.sleep(0.5)
-                    SetX(GREEN, RED)
-                    time.sleep(0.5)
-                    ClearBoard()
-                    time.sleep(0.5)
-                    SetX(RED, GREEN)
-                    time.sleep(0.5)
-                    ClearBoard()
-                    time.sleep(0.5)
+                    EndAnimation(RED, GREEN)
+                    EndAnimation(GREEN, RED)
 
                     EndGame()
                     turns = 0
