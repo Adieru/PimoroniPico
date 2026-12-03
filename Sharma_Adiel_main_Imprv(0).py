@@ -109,12 +109,12 @@ def DiagCheck():
     weights_right = 0
     weights_left = 0
 
-    for i in range(0, 16, 5):
+    for index in range(0, 16, 5):
 
-        weights_left += PlayerClick[i]
+        weights_left += PlayerClick[index]
 
-    for i in range(3, 13, 3):
-        weights_right += PlayerClick[i]
+    for indexTwo in range(3, 13, 3):
+        weights_right += PlayerClick[indexTwo]
      
     if(weights_left == 4 or weights_left == 20):
         return True
@@ -205,6 +205,7 @@ def Main():
 
                     else:
                         EndAnimation(GREEN, BLUE)
+
                     Start = False
                     EndGame()
 
