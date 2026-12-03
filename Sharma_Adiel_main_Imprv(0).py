@@ -78,15 +78,10 @@ def VertCheck():
     weights = [0, 0, 0, 0]
     
     for i in range(0, 16, 4):
-        #print(f"Checked Col {i}")
-
         for j in range(4):
-
-            #print(Clicked_Keys[i + j], PlayerClick[i + j])
 
             if(Clicked_Keys[i + j]):
                 weights[int(i/4)] += (PlayerClick[i + j])
-                #print("Row", i, "=" , weights[int(i/4)])
 
         if(weights[int(i/4)] == 4 or weights[int(i/4)] == 20):
             return True
@@ -99,13 +94,10 @@ def HorizonCheck():
     weights = [0, 0, 0, 0]
 
     for i in range(4):
-        #print(f"Checked Row {i}")
-
         for j in range(4):
-            #print(PlayerClick[i + (j*4)])
+
             if(Clicked_Keys[i + (j * 4)]):
                 weights[i] += PlayerClick[i + (j * 4)]
-                #print("Col", i, "=", weights[i])
         
         if(weights[i] == 4 or weights[i] == 20):
             return True
@@ -120,12 +112,9 @@ def DiagCheck():
     for i in range(0, 16, 5):
 
         weights_left += PlayerClick[i]
-        #print(f"Left weight: {weights_left}")
 
     for i in range(3, 13, 3):
         weights_right += PlayerClick[i]
-        #print(f"Right weight: {weights_right}")
-
      
     if(weights_left == 4 or weights_left == 20):
         return True
@@ -230,7 +219,5 @@ def Main():
                     turns = 0
                     Start = False
              
-                         
-
 Main()
 
