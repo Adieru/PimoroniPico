@@ -12,4 +12,8 @@ https://claude.ai/share/8ab6480a-555f-439a-a9f9-940ae134832b
 Here is the chat:
 https://claude.ai/chat/206699e9-073d-4046-9efd-a77f474deb04
 
+3. I used to understand how to write a dryrun table.
+Here is the chat:
+https://chatgpt.com/c/6b11123e-bdd8-83ec-b4bc-b8e245d57cd5
+
 
