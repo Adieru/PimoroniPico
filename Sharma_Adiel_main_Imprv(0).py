@@ -44,31 +44,6 @@ def EndGame(): #Resets the board
     PlayerClick = [0 for i in range(16)]
     Clicked_Keys = [False for i in range(16)]
 
-
-#Set the board to 'X'
-def SetX(ColorOne, ColorTwo):
-    #The 'X'
-    keypad[0, 0].color = ColorOne
-    keypad[1, 1].color = ColorOne
-    keypad[2, 2].color = ColorOne
-    keypad[3, 3].color = ColorOne
-
-    keypad[0, 3].color = ColorOne
-    keypad[1, 2].color = ColorOne
-    keypad[2, 1].color = ColorOne
-    keypad[3, 0].color = ColorOne
-
-    #The background
-    keypad[0, 1].color = ColorTwo
-    keypad[0, 2].color = ColorTwo
-    keypad[3, 1].color = ColorTwo
-    keypad[3, 2].color = ColorTwo
-
-    keypad[1, 0].color = ColorTwo   
-    keypad[2, 0].color = ColorTwo
-    keypad[1, 3].color = ColorTwo
-    keypad[2, 3].color = ColorTwo
-
 #Clears the board:
 def ClearBoard():
     keypad.color = CLEAR
@@ -123,7 +98,6 @@ def DiagCheck():
 
     return False
 
-
 #Win condition
 def CheckWin():
 
@@ -135,6 +109,60 @@ def CheckWin():
         return True
 
     return False
+
+
+def SetO(ColorOne, ColorTwo):
+    #Upper
+    PadKeys[0].color = ColorOne
+    PadKeys[1].color = ColorOne
+    PadKeys[2].color = ColorOne
+    PadKeys[3].color = ColorOne
+
+    #Right
+    PadKeys[7].color = ColorOne
+    PadKeys[11].color = ColorOne
+
+    #Left
+    PadKeys[4].color = ColorOne
+    PadKeys[8].color = ColorOne
+
+    #Bottom
+    PadKeys[12].color = ColorOne
+    PadKeys[13].color = ColorOne
+    PadKeys[14].color = ColorOne
+    PadKeys[15].color = ColorOne
+
+    #Middle
+    PadKeys[5].color = ColorTwo
+    PadKeys[6].color = ColorTwo
+    PadKeys[9].color = ColorTwo
+    PadKeys[10].color = ColorTwo
+
+#Set the board to 'X'
+def SetX(ColorOne, ColorTwo):
+    #The 'X'
+    PadKeys[0].color = ColorOne
+    PadKeys[5].color = ColorOne
+    PadKeys[10].color = ColorOne
+    PadKeys[15].color = ColorOne
+
+    PadKeys[3].color = ColorOne
+    PadKeys[6].color = ColorOne
+    PadKeys[9].color = ColorOne
+    PadKeys[12].color = ColorOne
+
+    #The background
+    PadKeys[1].color = ColorTwo
+    PadKeys[2].color = ColorTwo
+
+    PadKeys[7].color = ColorTwo
+    PadKeys[11].color = ColorTwo
+
+    PadKeys[4].color = ColorTwo
+    PadKeys[8].color = ColorTwo
+
+    PadKeys[13].color = ColorTwo
+    PadKeys[14].color = ColorTwo
 
 def EndAnimation(Color1, Color2):
         SetX(Color1, Color2)
@@ -157,6 +185,14 @@ def EndAnimation(Color1, Color2):
         time.sleep(0.5)
         ClearBoard()
         time.sleep(0.5)
+
+        SetO(Color1, Color2)
+        time.sleep(0.5)
+        ClearBoard()
+        time.sleep(0.5)
+        SetO(Color1, Color2)
+        time.sleep(0.5)
+        ClearBoard()
 
 def Main():
     Start = False
